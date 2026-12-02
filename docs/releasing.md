@@ -50,7 +50,7 @@ release tag to publish different contents under the same version.
 
 ## Local verification
 
-With .NET 10 and Node.js 24 installed, run:
+With the .NET 10 SDK, the .NET 8 runtime and Node.js 24 installed, run:
 
 ```sh
 bash scripts/build.sh 0.3.0
