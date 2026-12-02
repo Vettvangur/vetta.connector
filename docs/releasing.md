@@ -35,17 +35,35 @@ short-lived credential. Pull requests and ordinary branch pushes only build/test
 
 ## Publish a version
 
-1. Merge the release changes into `main` and check that **Build and test** passes.
-2. Create and publish a GitHub release on a commit from `main`, using a tag such as
-   `v0.1.0` or `v0.2.0-rc.1`. Use a prerelease version suffix for NuGet prereleases;
-   GitHub's prerelease checkbox alone does not change the NuGet version.
-3. **Publish to NuGet** rebuilds, tests, packs, and publishes all three packages and symbols.
-   The tag determines the package version. It refuses commits outside `main` history.
+Releases are prepared by [release-please](https://github.com/googleapis/release-please),
+which runs in **Publish to NuGet** on every push to `main`.
+
+1. Merge changes into `main` with [Conventional Commits](https://www.conventionalcommits.org/)
+   messages. `fix:` raises the patch version and `feat:` the minor version. While the
+   version is below 1.0.0 a breaking change (`feat!:`) also raises the minor version.
+   Commits without such a prefix are left out of the changelog and do not cause a release.
+2. release-please opens a pull request named `chore(main): release X.Y.Z`, and updates it
+   as more changes land. It holds the new `CHANGELOG.md` entry and the version in
+   `Directory.Build.props`. **Build and test** does not run on this pull request, because
+   GitHub does not start workflows for pull requests opened by a workflow.
+3. Merge that pull request when the version should go out. The run that follows creates
+   the `vX.Y.Z` tag and the GitHub release, then rebuilds, tests, packs, and publishes all
+   three packages and symbols. The tag determines the package version.
 4. Check the workflow result and the three NuGet package pages. Package indexing can
    take time. An already-published version is immutable; use a new version for fixes.
 
+To release a different version than the one proposed, merge a commit whose message
+body contains `Release-As: 1.0.0`.
+
+### Prereleases
+
+release-please does not create prereleases. Create and publish a GitHub release by hand
+on a commit from `main`, using a tag such as `v0.7.0-rc.1`. The same workflow publishes
+it. GitHub's prerelease checkbox alone does not change the NuGet version; the suffix in
+the tag does. The workflow refuses commits outside `main` history.
+
 If one package succeeds and another fails, fix the external publishing issue and
-rerun the failed workflow. Duplicate versions are skipped. Do not move an existing
+rerun the failed jobs of that workflow run. Duplicate versions are skipped. Do not move an existing
 release tag to publish different contents under the same version.
 
 ## Local verification

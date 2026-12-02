@@ -1,14 +1,44 @@
 name: Publish to NuGet
+
+# Every push to main runs release-please. It keeps a release pull request open with the
+# next version and the changelog. Merging that pull request creates the tag and the GitHub
+# release, and the same run then builds, tests and publishes the packages.
+#
+# A release published by hand (for example a prerelease such as v0.7.0-rc.1) is published
+# the same way.
+#
+# This stays in publish.yml because the NuGet trusted publishing policy names this file.
 on:
+  push:
+    branches: [main]
   release:
     types: [published]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: nuget-publish
   cancel-in-progress: false
 jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      # Empty unless this run created a release or was started by one.
+      tag: ${{ steps.rp.outputs.tag_name || github.event.release.tag_name }}
+    steps:
+      - id: rp
+        if: github.event_name != 'release'
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
   build:
+    needs: release
+    if: needs.release.outputs.tag != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -24,6 +54,8 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          # Build the tagged commit, which can be older than the commit that started this run.
+          ref: ${{ needs.release.outputs.tag }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
@@ -37,7 +69,7 @@ jobs:
           node-version: '24'
       - name: Validate release and build packages
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ needs.release.outputs.tag }}
         run: |
           [[ "$RELEASE_TAG" == v* ]] || { echo 'Release tags must start with v'; exit 1; }
           git merge-base --is-ancestor HEAD origin/main
