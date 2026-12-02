@@ -11,6 +11,9 @@ Supports **.NET 10** and the following provider authentication methods:
 | Auðkenni app | `AuthenticationMethod.App` | Icelandic kennitala (10 digits) |
 | Electronic ID on a phone SIM | `AuthenticationMethod.Sim` | Icelandic phone number (7 digits) |
 
+The core `Vetta.Connector` package also supports **.NET 8**, for example Umbraco 13
+websites. `Vetta.Connector.AspNetCore` and `Vetta.Connector.SqlServer` require .NET 10.
+
 Customer-domain passkeys are available from version 0.2.0. See [passkey setup and examples](https://github.com/Vettvangur/vetta.connector/blob/main/docs/passkeys.md). They require a verified domain and explicit enablement; applications default to shared Vetta passkeys.
 
 QR scanning and mobile app links are included in the upcoming **0.3.0** release.
@@ -27,7 +30,7 @@ tokens (OAuth 2.0 client credentials), and your APIs can validate them. See
 
 | Library | Use it when |
 | --- | --- |
-| `Vetta.Connector` | You want a typed HTTP client and already manage your login endpoints and authentication state. |
+| `Vetta.Connector` | You want a typed HTTP client and already manage your login endpoints and authentication state. Available for .NET 8 and .NET 10. |
 | `Vetta.Connector.SqlServer` | You want persistent SQL Server attempt storage across website instances. Includes the ASP.NET Core integration. |
 | `Vetta.Connector.AspNetCore` | You want ready-made ASP.NET Core endpoints, browser binding, antiforgery protection, and a small JavaScript helper for your own UI. Includes the core client. |
 
