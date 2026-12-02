@@ -11,8 +11,9 @@ Supports **.NET 10** and the following provider authentication methods:
 | Auðkenni app | `AuthenticationMethod.App` | Icelandic kennitala (10 digits) |
 | Electronic ID on a phone SIM | `AuthenticationMethod.Sim` | Icelandic phone number (7 digits) |
 
-The core `Vetta.Connector` package also supports **.NET 8**, for example Umbraco 13
-websites. `Vetta.Connector.AspNetCore` and `Vetta.Connector.SqlServer` require .NET 10.
+From version **0.7.0**, the core `Vetta.Connector` package also supports **.NET 8**,
+for example Umbraco 13 websites. `Vetta.Connector.AspNetCore` and
+`Vetta.Connector.SqlServer` require .NET 10.
 
 Customer-domain passkeys are available from version 0.2.0. See [passkey setup and examples](https://github.com/Vettvangur/vetta.connector/blob/main/docs/passkeys.md). They require a verified domain and explicit enablement; applications default to shared Vetta passkeys.
 
