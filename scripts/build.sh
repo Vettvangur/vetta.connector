@@ -9,7 +9,8 @@ fi
 dotnet restore Vetta.Connector.sln
 dotnet build Vetta.Connector.sln -c Release --no-restore -p:Version="$version"
 dotnet test tests/Vetta.Connector.Tests -c Release --no-build --no-restore
-# The core client also ships for .NET 8; run its tests on the .NET 8 runtime.
+# The core package ships for both .NET 10 and .NET 8: the tests above cover .NET 10,
+# this runs the core client tests again on .NET 8.
 dotnet test tests/Vetta.Connector.Net8.Tests -c Release --no-build --no-restore
 node --test tests/browser/login.test.mjs
 mkdir -p artifacts
