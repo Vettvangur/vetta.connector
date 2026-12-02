@@ -8,6 +8,7 @@
     <ProjectReference Include="../../src/Vetta.Connector/Vetta.Connector.csproj" />
     <ProjectReference Include="../../src/Vetta.Connector.AspNetCore/Vetta.Connector.AspNetCore.csproj" />
     <ProjectReference Include="../../src/Vetta.Connector.SqlServer/Vetta.Connector.SqlServer.csproj" />
+    <ProjectReference Include="../../samples/CustomLogin.Web/CustomLogin.Web.csproj" />
     <Using Include="Xunit" />
   </ItemGroup>
 </Project>

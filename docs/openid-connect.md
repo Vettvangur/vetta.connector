@@ -65,3 +65,19 @@ on the direct API retains its existing contract.
 
 When your organisation has the company sign-in add-on and your application has company sign-in switched on, every sign-in gets the `company` scope automatically: you do not need to add it (adding `VettaCompanyClaims.Scope` does no harm). Someone with a company chooses on Vetta's login page whether to sign in as themselves or as a company. The person's own claims are unchanged; a chosen company adds `company_id` (kennitala), `company_name` and `company_role` (`procuration_holder`, `manager` or `member`). Read them with `VettaCompanyClaims.From(User)`, which is null when the person signed in as themselves. For your own sign-in page, see [companies](companies.md).
 
+
+## Standard logout
+
+Discovery advertises `/connect/logout` as `end_session_endpoint`. Use a standard
+OIDC client library to initiate logout (GET or form POST), with `client_id` or a
+valid `id_token_hint`, an exactly registered `post_logout_redirect_uri`, and
+optional `state`. Vetta asks for confirmation before revoking its browser SSO
+session. The confirmed request requires antiforgery; the original state returns
+to the registered URI. Clear the application's own session as well. This does
+not implement back-channel logout or revoke already issued access tokens.
+
+Existing `/hosted/logout` integrations continue to work. Deploy the server's
+`EndSessionPermission` migration before enabling the new endpoint: it adds the
+end-session permission to existing authorization clients. Newly registered
+clients receive the permission automatically. No client secrets are required
+for this browser endpoint.
