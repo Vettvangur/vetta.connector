@@ -465,3 +465,7 @@ a demonstration cookie and opens `/verified`.
 
 [MIT](LICENSE). Maintainers can find build and publishing instructions in the
 [release guide](docs/releasing.md).
+
+## Complete customer-domain reference
+
+See [CustomLogin.Web](samples/CustomLogin.Web/README.md) for a runnable development app with Auðkenni, customer-domain passkeys, company selection and delegated access management.
